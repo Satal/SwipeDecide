@@ -1,0 +1,13 @@
+services:
+  swipedecide:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/data
+      - ./.env:/app/.env
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - DB_DATABASE=/data/swipedecide.db
+    restart: unless-stopped

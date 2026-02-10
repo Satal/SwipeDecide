@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    /* Fonts */
+    --font-display: 'Playfair Display', 'Georgia', serif;
+    --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+
+    /* Brand colours */
+    --color-brand-gold: #e2a93b;
+    --color-brand-gold-dark: #d4942a;
+
+    /* Swipe action colours */
+    --color-swipe-like: #10b981;
+    --color-swipe-dislike: #ef4444;
+    --color-swipe-maybe: #f59e0b;
+    --color-swipe-super-like: #eab308;
+
+    /* Dark theme surface colours */
+    --color-surface-base: #0b0b1a;
+    --color-surface-alt: #0f1629;
+    --color-surface-card: rgba(255, 255, 255, 0.03);
+    --color-surface-border: rgba(255, 255, 255, 0.06);
+    --color-surface-border-light: rgba(255, 255, 255, 0.1);
+
+    /* Text colours */
+    --color-text-primary: #e2e8f0;
+    --color-text-muted: #64748b;
+    --color-text-dim: #475569;
+}

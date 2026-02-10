@@ -1,0 +1,25 @@
+:80 {
+    root * /app/public
+
+    encode gzip
+
+    # Handle PHP files via PHP-FPM
+    php_fastcgi 127.0.0.1:9000 {
+        resolve_root_symlink
+    }
+
+    # Serve static files directly
+    file_server
+
+    # Security headers
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options SAMEORIGIN
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+
+    # Logs
+    log {
+        output stderr
+    }
+}
