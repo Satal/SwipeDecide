@@ -24,16 +24,23 @@ class OpenAiCompatibleProvider implements LlmProviderInterface
                 $headers['Authorization'] = 'Bearer ' . $this->apiKey;
             }
 
+            $payload = [
+                'model' => $this->model,
+                'messages' => [
+                    ['role' => 'system', 'content' => $systemPrompt],
+                    ['role' => 'user', 'content' => $userPrompt],
+                ],
+                'temperature' => 0.8,
+            ];
+
+            // Request JSON output format when supported by the provider
+            if (str_contains($systemPrompt, 'JSON')) {
+                $payload['response_format'] = ['type' => 'json_object'];
+            }
+
             $response = Http::withHeaders($headers)
                 ->timeout(30)
-                ->post($this->endpointUrl, [
-                    'model' => $this->model,
-                    'messages' => [
-                        ['role' => 'system', 'content' => $systemPrompt],
-                        ['role' => 'user', 'content' => $userPrompt],
-                    ],
-                    'temperature' => 0.8,
-                ]);
+                ->post($this->endpointUrl, $payload);
 
             if ($response->failed()) {
                 throw new LlmConnectionException(
